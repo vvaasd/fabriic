@@ -1,0 +1,56 @@
+services:
+  fabriic_db:
+    image: postgres:15-alpine
+    container_name: fabriic_db
+    restart: always
+    env_file:
+      - .env.production
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - '5432:5432'
+    volumes:
+      - datapg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fabriic_net
+
+  fabriic_app:
+    image: ${REGISTRY}/${COMPOSE_PROJECT_NAME}:${TAG}
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_DOMAIN_NAME: ${NEXT_PUBLIC_DOMAIN_NAME}
+    container_name: fabriic
+    restart: unless-stopped
+    depends_on:
+      fabriic_db:
+        condition: service_healthy
+    ports:
+      - '${HOST_PORT}:8080'
+    env_file: .env.production
+    command: sh -c "echo '=== ENV INSIDE CONTAINER ===' && env | grep DATABASE && echo '=============================' && npx --yes prisma@7.5.0 migrate deploy && node server.js"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      NEXT_PUBLIC_DOMAIN_NAME: ${NEXT_PUBLIC_DOMAIN_NAME}
+      B2_REGION: ${B2_REGION}
+      B2_KEY_ID: ${B2_KEY_ID}
+      B2_APPLICATION_KEY: ${B2_APPLICATION_KEY}
+      B2_BUCKET_NAME: ${B2_BUCKET_NAME}
+      B2_ENDPOINT: ${B2_ENDPOINT}
+    networks:
+      - fabriic_net
+
+volumes:
+  datapg:
+
+networks:
+  fabriic_net:
+    external: true
