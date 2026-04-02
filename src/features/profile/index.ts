@@ -1,9 +1,3 @@
-export { PROFILE_STATS_CONFIG } from './const';
-
-export { calculateChartsData } from './lib';
-
-export type { UserStatsKpi, GetUserStatsResponse } from './types';
-
-export { userKpiDbSchema } from './model';
+export type { GetUserStatsResponse } from './types';
 
 export { useProfileStatsQuery } from './api';

@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { GlobalProvider } from '@/app/providers';
-import { Footer } from '@/widgets/footer';
-import { Header } from '@/widgets/header';
 import { notoSans, ROUTER_PATHS } from '@/shared/const';
 import {
   constructMetadata,
@@ -29,9 +27,7 @@ export default function RootLayout({ children }: DefaultProps) {
       <body className={cn(notoSans.variable, 'flex min-h-screen flex-col')}>
         <GlobalProvider>
           <JsonLd data={globalJsonLd} />
-          <Header />
           {children}
-          <Footer />
         </GlobalProvider>
       </body>
     </html>

@@ -12,7 +12,7 @@ export const Logo = ({ className, ...props }: LogoProps) => {
   return (
     <Link
       className={cn(
-        'flex items-center gap-2 transition-opacity hover:opacity-80',
+        'hover:text-primary flex items-center gap-2 transition-colors',
         className
       )}
       {...props}

@@ -1,0 +1,5 @@
+'automobile': 0,
+'bird': 1,
+'cat': 2,
+'ship': 3,
+'truck': 4

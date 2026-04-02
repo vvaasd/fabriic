@@ -1,1 +1,1 @@
-export type GetUserStatsResponse = {};
+export type GetUserStatsResponse = object;

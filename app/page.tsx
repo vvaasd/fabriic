@@ -1,3 +1,9 @@
+import { GeneralLayout } from '@/app/layouts';
+
 export default function Home() {
-  return <main></main>;
+  return (
+    <GeneralLayout>
+      <main></main>
+    </GeneralLayout>
+  );
 }

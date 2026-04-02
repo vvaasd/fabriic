@@ -12,7 +12,6 @@ import {
   Field,
   FieldLabel,
   FieldContent,
-  FieldDescription,
 } from '@/shared/ui/kit';
 import { useRegisterMutation } from '../../api';
 import { registerSchema, type RegisterSchema } from '../../model';
