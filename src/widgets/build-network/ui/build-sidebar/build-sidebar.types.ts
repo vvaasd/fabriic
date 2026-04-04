@@ -1,5 +1,1 @@
-import type { Module } from '@/entities/module';
-
-export type BuildSidebarProps = {
-  moduleData: Module;
-};
+export type BuildSidebarProps = React.HTMLAttributes<HTMLDivElement>;

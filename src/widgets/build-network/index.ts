@@ -1,1 +1,7 @@
-export { BuildFlow, BuildSidebar } from './ui';
+export {
+  BuildFlow,
+  BuildSidebar,
+  TrainDrawer,
+  TrainButton,
+  LayerInspector,
+} from './ui';

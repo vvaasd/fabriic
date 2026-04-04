@@ -10,10 +10,7 @@ import {
   SelectValue,
 } from '@/shared/ui/kit';
 import { useBuildNetworkStore } from '../../model';
-import type {
-  LayerInspectorProps,
-  InspectorField,
-} from './layer-inspector-node.types';
+import type { LayerInspectorProps } from './layer-inspector-node.types';
 
 export const LayerInspectorNode = ({
   nodeId,
@@ -49,10 +46,8 @@ export const LayerInspectorNode = ({
 
         {fieldEnries.length !== 0 && (
           <div className="flex flex-col gap-6">
-            {(fieldEnries as [string, InspectorField][]).map(([key, field]) => {
-              const value =
-                options[key] ??
-                (schema.defaultOptions as Record<string, unknown>)?.[key];
+            {fieldEnries.map(([key, field]) => {
+              const value = options[key] ?? field.defaultValue;
 
               if (field.type === 'number') {
                 const numValue = Number(value);

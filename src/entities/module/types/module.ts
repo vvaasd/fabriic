@@ -1,4 +1,4 @@
-import type { LayerVariant } from '@/shared/types';
+import type { LayerVariant, MLConfig } from '@/shared/types';
 
 export type TheoryConfig = {
   tags: string[];
@@ -19,10 +19,11 @@ export type PracticeConfig = {
   validation: {
     minLayers: number;
     requiredLayers: LayerVariant[];
-    expectedAccuracy?: number;
+    expectedAccuracy: number;
   };
 
   hint?: string;
+  mlConfig: MLConfig;
 };
 
 export type Module = {

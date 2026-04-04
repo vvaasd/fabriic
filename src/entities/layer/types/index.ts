@@ -5,6 +5,7 @@ export type {
   DenseLayer,
   DropoutLayer,
   ConvLayer,
+  Conv3DLayer,
   PoolLayer,
   FlattenLayer,
   BatchNormLayer,
@@ -12,6 +13,7 @@ export type {
   SelectField,
   ReadonlyField,
   UIField,
+  LayerOptionsMap,
 } from './layer';
 export type {
   LayerNodeType,
@@ -20,6 +22,7 @@ export type {
   DenseLayerNode,
   DropoutLayerNode,
   ConvLayerNode,
+  Conv3DLayerNode,
   PoolLayerNode,
   FlattenLayerNode,
   BatchNormLayerNode,

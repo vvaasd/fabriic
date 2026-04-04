@@ -3,7 +3,6 @@ import {
   useBuildNetworkStore,
   LayerInspectorNode,
 } from '@/features/build-network';
-import { LayerVariant } from '@/shared/types';
 import { Separator } from '@/shared/ui/kit';
 
 export const LayerInspector = () => {
@@ -36,8 +35,8 @@ export const LayerInspector = () => {
             <LayerInspectorNode
               key={selectedNode.id}
               nodeId={selectedNode.id}
-              variant={variant as LayerVariant}
-              options={options as Record<string, unknown>}
+              variant={variant}
+              options={options}
               isFirst={index === 0}
             />
           );

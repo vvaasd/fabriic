@@ -10,11 +10,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { GeneralLayout } from '@/app/layouts';
-import {
-  getModuleContentBySlug,
-  getModuleNeighbors,
-  MODULES,
-} from '@/entities/module';
+import { getModuleNeighbors, MODULES } from '@/entities/module';
+import { getModuleContentBySlug } from '@/entities/module/server';
 import { ROUTER_PATHS } from '@/shared/const';
 import { constructMetadata } from '@/shared/lib/seo';
 import { ImageFigure } from '@/shared/ui';
@@ -51,7 +48,7 @@ export default async function TheoryPage({ params }: TheoryPageProps) {
     notFound();
   }
 
-  const { prev, next } = await getModuleNeighbors(slug);
+  const { prev, next } = getModuleNeighbors(slug);
 
   return (
     <GeneralLayout>

@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BuildNetworkLayout } from '@/app/layouts';
-import { BuildFlow, BuildSidebar } from '@/widgets/build-network';
+import { BuildFlow, BuildSidebar, TrainDrawer } from '@/widgets/build-network';
 import { BuildNetworkProvider } from '@/features/build-network';
 import { MODULES } from '@/entities/module';
 import { constructMetadata } from '@/shared/lib/seo';
@@ -44,11 +44,12 @@ export default async function PracticePage({ params }: PracticePageProps) {
       <BuildNetworkProvider moduleData={moduleData}>
         <SidebarProvider defaultOpen className="relative">
           <Sidebar>
-            <BuildSidebar moduleData={moduleData} />
+            <BuildSidebar />
             <SidebarTrigger className="absolute top-2 -right-8" />
           </Sidebar>
           <div style={{ height: '100vh', width: '100vw' }}>
             <BuildFlow />
+            <TrainDrawer />
           </div>
         </SidebarProvider>
       </BuildNetworkProvider>

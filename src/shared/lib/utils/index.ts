@@ -4,3 +4,4 @@ export { getSecondsByTimestamp } from './date';
 export { isBrowser } from './is-browser';
 export { useShallowPick } from './use-shallow-pick';
 export { storageService } from './storage-service';
+export { formatToPercent } from './format-to-percent';

@@ -1,26 +1,5 @@
 import type { LayerVariant } from '@/shared/types';
-import type {
-  LayerSchema,
-  InputLayer,
-  OutputLayer,
-  DenseLayer,
-  DropoutLayer,
-  ConvLayer,
-  PoolLayer,
-  FlattenLayer,
-  BatchNormLayer,
-} from '../types/layer';
-
-type LayerOptionsMap = {
-  input: InputLayer['options'];
-  output: OutputLayer['options'];
-  dense: DenseLayer['options'];
-  dropout: DropoutLayer['options'];
-  conv: ConvLayer['options'];
-  pool: PoolLayer['options'];
-  flatten: FlattenLayer['options'];
-  'batch-norm': BatchNormLayer['options'];
-};
+import type { LayerOptionsMap, LayerSchema } from '../types/layer';
 
 export const LAYER_REGISTRY: {
   [V in LayerVariant]: LayerSchema<LayerOptionsMap[V]>;
@@ -28,23 +7,28 @@ export const LAYER_REGISTRY: {
   input: {
     name: 'Входной слой (Input)',
     description: 'Точка входа данных',
-    defaultOptions: { label: 'Изображение 28x28' },
     fields: {
-      label: { type: 'readonly', label: 'Тип данных' },
+      label: {
+        type: 'readonly',
+        label: 'Тип данных',
+        defaultValue: 'Изображение 28x28',
+      },
     },
   },
   output: {
     name: 'Выходной слой (Output)',
     description: 'Итоговый результат',
-    defaultOptions: { label: '10 классов' },
     fields: {
-      label: { type: 'readonly', label: 'Ожидаемый вывод' },
+      label: {
+        type: 'readonly',
+        label: 'Ожидаемый вывод',
+        defaultValue: '10 классов',
+      },
     },
   },
   dense: {
     name: 'Плотный слой (Dense)',
     description: 'Базовый нейронный слой',
-    defaultOptions: { neurons: 32, activationFunction: 'relu' },
     fields: {
       neurons: {
         type: 'number',
@@ -52,14 +36,16 @@ export const LAYER_REGISTRY: {
         min: 1,
         max: 512,
         step: 1,
+        defaultValue: 32,
       },
       activationFunction: {
         type: 'select',
         label: 'Функция активации',
+        defaultValue: 'relu',
         options: [
           { label: 'ReLU', value: 'relu' },
-          { label: 'Sigmoid', value: 'sigmoid' },
           { label: 'Tanh', value: 'tanh' },
+          { label: 'Sigmoid', value: 'sigmoid' },
         ],
       },
     },
@@ -67,22 +53,50 @@ export const LAYER_REGISTRY: {
   conv: {
     name: 'Сверточный слой (Conv2D)',
     description: 'Извлечение признаков из изображений',
-    defaultOptions: { filters: 16, kernelSize: 3 },
     fields: {
-      filters: { type: 'number', label: 'Фильтры', min: 8, max: 128, step: 8 },
+      filters: {
+        type: 'number',
+        label: 'Фильтры',
+        min: 8,
+        max: 128,
+        step: 8,
+        defaultValue: 16,
+      },
       kernelSize: {
         type: 'number',
         label: 'Размер ядра',
         min: 1,
         max: 7,
         step: 2,
+        defaultValue: 3,
+      },
+    },
+  },
+  conv3d: {
+    name: 'Сверточный слой 3D (Conv3D)',
+    description: 'Извлечение объемных признаков (видео, 3D-модели)',
+    fields: {
+      filters: {
+        type: 'number',
+        label: 'Фильтры',
+        min: 8,
+        max: 128,
+        step: 8,
+        defaultValue: 16,
+      },
+      kernelSize: {
+        type: 'number',
+        label: 'Размер ядра',
+        min: 1,
+        max: 7,
+        step: 2,
+        defaultValue: 3,
       },
     },
   },
   dropout: {
     name: 'Слой забывания (Dropout)',
     description: 'Предотвращает переобучение',
-    defaultOptions: { percent: 0.2 },
     fields: {
       percent: {
         type: 'number',
@@ -90,25 +104,29 @@ export const LAYER_REGISTRY: {
         min: 0.1,
         max: 0.9,
         step: 0.1,
+        defaultValue: 0.2,
       },
     },
   },
   pool: {
     name: 'Слой сжатия (Pool)',
     description: 'Уменьшает размерность',
-    defaultOptions: { label: '2x2' },
-    fields: { label: { type: 'readonly', label: 'Размер' } },
+    fields: {
+      label: {
+        type: 'readonly',
+        label: 'Размер',
+        defaultValue: '2x2',
+      },
+    },
   },
   flatten: {
     name: 'Выпрямитель (Flatten)',
     description: 'Переводит матрицу в вектор',
-    defaultOptions: {},
     fields: {},
   },
   'batch-norm': {
     name: 'Нормализация (Batch Norm)',
     description: 'Ускоряет обучение',
-    defaultOptions: {},
     fields: {},
   },
 };

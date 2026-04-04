@@ -133,3 +133,23 @@ export {
   DialogTitle,
   DialogDescription,
 } from './dialog';
+export { MagneticDrawer } from './magnetic-drawer';
+export {
+  Gauge,
+  GaugeIndicator,
+  GaugeLabel,
+  GaugeValueText,
+  type GaugeProps,
+  GaugeCombined,
+  GaugeRange,
+  GaugeTrack,
+} from './gauge';
+export {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  ChartStyle,
+  type ChartConfig,
+} from './chart';

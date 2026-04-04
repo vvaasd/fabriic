@@ -5,7 +5,7 @@ export type ModuleNeighbor = {
   title: string;
 } | null;
 
-export const getModuleNeighbors = async (currentSlug: string) => {
+export const getModuleNeighbors = (currentSlug: string) => {
   const currentIndex = MODULES.findIndex(
     (module) => module.slug === currentSlug
   );

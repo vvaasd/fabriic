@@ -30,13 +30,14 @@ import {
 import { LAYER_GROUPS } from './build-sidebar.const';
 import type { BuildSidebarProps } from './build-sidebar.types';
 
-export const BuildSidebar = ({ moduleData }: BuildSidebarProps) => {
+export const BuildSidebar = ({}: BuildSidebarProps) => {
+  const nodesCount = useBuildNetworkStore((s) => s.nodes.length);
+  const moduleData = useBuildNetworkStore((s) => s.module);
+  const addLayer = useBuildNetworkStore((s) => s.addLayer);
+
   const { id, title, description, practice } = moduleData;
   const { constraints } = practice;
   const { maxNodes, allowedLayers } = constraints;
-
-  const addLayer = useBuildNetworkStore((s) => s.addLayer);
-  const nodesCount = useBuildNetworkStore((s) => s.nodes.length);
 
   const currentNodesCount = nodesCount - 2;
   const isMaxNodesReached = currentNodesCount >= maxNodes;

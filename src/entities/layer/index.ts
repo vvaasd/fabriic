@@ -24,3 +24,4 @@ export type {
   UIField,
 } from './types';
 export { LAYER_REGISTRY } from './config';
+export { getLayersSequence, validateLayersSequence } from './lib';
