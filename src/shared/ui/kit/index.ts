@@ -153,3 +153,9 @@ export {
   ChartStyle,
   type ChartConfig,
 } from './chart';
+export {
+  type HowItWorksProps,
+  type Step,
+  type StepPosition,
+  default as HowItWorks,
+} from './how-it-works';

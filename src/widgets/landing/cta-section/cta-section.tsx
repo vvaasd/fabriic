@@ -1,0 +1,44 @@
+import Link from 'next/link';
+import { ROUTER_PATHS } from '@/shared/const';
+import { Button } from '@/shared/ui/kit';
+
+export const CtaSection = () => {
+  return (
+    <section className="w-full py-16">
+      <div className="container">
+        <div className="bg-primary relative mx-auto max-w-3xl overflow-hidden rounded-2xl px-8 py-16 text-center">
+          {/* Decorative radial glow */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-30"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 0%, white 0%, transparent 70%)',
+            }}
+          />
+
+          <p className="text-primary-foreground/70 relative mb-3 text-sm font-semibold tracking-widest uppercase">
+            Готов начать?
+          </p>
+          <h2 className="text-primary-foreground relative mb-4 text-3xl font-bold tracking-tight lg:text-4xl">
+            Хватит читать — пора обучить
+            <br />
+            свою первую сеть.
+          </h2>
+          <p className="text-primary-foreground/75 relative mx-auto mb-8 max-w-md text-base">
+            Это займёт меньше десяти минут. Без регистрации, без установки, без
+            кода.
+          </p>
+
+          <Button
+            size="lg"
+            variant="secondary"
+            className="relative font-semibold"
+            asChild>
+            <Link href={ROUTER_PATHS.HOME + ROUTER_PATHS.MODULES}>Начать</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+};
