@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   return constructMetadata({
     title: `Практика: ${moduleData?.title}`,
-    description: `Практика: ${moduleData?.description}`,
+    description: `Практика: ${moduleData?.practice.task}`,
   });
 }
 

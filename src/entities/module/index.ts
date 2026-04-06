@@ -1,7 +1,14 @@
-export type { Module } from './types';
+export type { Module, ModuleProgress } from './types';
 
 export { MODULES } from './config';
 
-export { getModuleNeighbors } from './api';
+export {
+  useModulesProgressQuery,
+  useUpsertPracticeMutation,
+  useUpsertTestMutation,
+  getModuleNeighbors,
+  type UpsertPracticeRequest,
+  type UpsertTestRequest,
+} from './api';
 
 export { ModuleCard } from './ui';

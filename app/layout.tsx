@@ -13,10 +13,11 @@ import '@/shared/styles/index.css';
 
 export const metadata: Metadata = constructMetadata({
   title: {
-    default: `... | ${SITE_NAME}`,
+    default: `Визуальный конструктор машинного обучения | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: '...',
+  description:
+    'Визуальный конструктор машинного обучения с интерактивными модулями и практикой',
   ogImage: '',
   path: ROUTER_PATHS.HOME,
 });

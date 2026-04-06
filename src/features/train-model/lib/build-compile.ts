@@ -85,7 +85,7 @@ export const buildAndCompileModel = (
   model.compile({
     optimizer: tf.train.adam(LEARNING_RATE),
     loss: mlConfig.lossFunction,
-    metrics: mlConfig.taskType === 'regression' ? ['mse'] : ['accuracy'],
+    metrics: mlConfig.taskType === 'regression' ? ['mae'] : ['accuracy'],
   });
 
   return model;

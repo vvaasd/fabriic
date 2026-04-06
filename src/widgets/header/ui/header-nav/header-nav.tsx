@@ -15,7 +15,7 @@ export const HeaderNav = () => {
           key={href}
           href={href}
           className={cn(
-            'text-sm font-medium transition-colors',
+            'hover:text-primary text-sm font-medium transition-colors',
             pathname === href ? 'text-primary' : 'text-foreground/60'
           )}>
           {label}

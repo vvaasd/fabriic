@@ -22,7 +22,7 @@ export const useRegisterMutation = () => {
     },
     onSuccess: (user) => {
       setUser(user);
-      push(ROUTER_PATHS.HOME + ROUTER_PATHS.PRACTICE);
+      push(ROUTER_PATHS.HOME);
     },
   });
 };

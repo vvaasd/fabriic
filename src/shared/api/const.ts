@@ -11,6 +11,7 @@ export const API_URL = joinPaths(SITE_URL, API_ROOT_PATH);
 const API_SEGMENTS = {
   AUTH: 'auth',
   USER: 'user',
+  MODULES: 'modules',
 } as const;
 
 export const API_ENDPOINTS = {
@@ -23,5 +24,10 @@ export const API_ENDPOINTS = {
   USER: {
     ME: joinPaths(API_SEGMENTS.USER, 'me'),
     PROFILE: joinPaths(API_SEGMENTS.USER, 'profile'),
+  },
+  MODULES_PROGRESS: {
+    ALL: API_SEGMENTS.MODULES,
+    UPSERT_TEST: joinPaths(API_SEGMENTS.MODULES, 'upsert-test'),
+    UPSERT_PRACTICE: joinPaths(API_SEGMENTS.MODULES, 'upsert-practice'),
   },
 } as const;

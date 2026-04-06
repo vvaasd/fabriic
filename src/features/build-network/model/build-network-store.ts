@@ -128,7 +128,11 @@ export const createBuildNetworkStore = (module: Module) =>
             let idSlug = 0;
             state.nodes.forEach((node) => {
               if (node.id.startsWith(variant)) {
-                idSlug = Math.max(Number(node.id.split('-')[1]), idSlug);
+                const splittedId = node.id.split('-');
+                idSlug = Math.max(
+                  Number(splittedId[splittedId.length - 1]),
+                  idSlug
+                );
               }
             });
             idSlug++;

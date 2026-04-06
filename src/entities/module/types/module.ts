@@ -10,6 +10,7 @@ export type TheoryConfig = {
 export type PracticeConfig = {
   inputLabel: string;
   outputLabel: string;
+  task: string;
 
   constraints: {
     maxNodes: number;

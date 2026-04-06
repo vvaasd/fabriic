@@ -119,6 +119,18 @@
   @apply m-0;
 }
 
+.react-flow__attribution {
+  opacity: 0;
+}
+
+.react-flow {
+  --xy-controls-button-background-color-default: var(--background);
+  --xy-controls-button-background-color-hover-default: var(--background);
+  --xy-controls-button-color-default: var(--foreground);
+  --xy-controls-button-color-hover-default: var(--foreground);
+  --xy-controls-button-border-color-default: var(--border);
+}
+
 /* theme animation slide up */
 :root {
   --transition-speed: 0.5s;

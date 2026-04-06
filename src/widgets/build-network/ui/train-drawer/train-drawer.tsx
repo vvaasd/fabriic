@@ -23,7 +23,6 @@ export const TrainDrawer = ({}: TrainDrawerProps) => {
   const moduleData = useBuildNetworkStore((s) => s.module);
   const trainingPhase = useBuildNetworkStore((s) => s.trainingPhase);
   const setIsDrawerOpen = useBuildNetworkStore((s) => s.setIsDrawerOpen);
-  const setTrainingPhase = useBuildNetworkStore((s) => s.setTrainingPhase);
   const resetNetwork = useBuildNetworkStore((s) => s.resetNetwork);
 
   const { expectedAccuracy } = moduleData.practice.validation;
@@ -36,7 +35,6 @@ export const TrainDrawer = ({}: TrainDrawerProps) => {
   const isTraining = trainingPhase === 'training';
   const isDone = trainingPhase === 'done';
 
-  const handleStopTraining = () => setTrainingPhase('idle');
   const handleReset = () => {
     resetNetwork();
     setIsDrawerOpen(false);
@@ -83,10 +81,7 @@ export const TrainDrawer = ({}: TrainDrawerProps) => {
           <div className="bg-muted/30 flex items-center justify-between rounded-xl px-4 py-3">
             <TrainingPhaseLoader phase={trainingPhase} />
             {isTraining && (
-              <Button
-                variant="destructive"
-                size="sm"
-                onClick={handleStopTraining}>
+              <Button variant="destructive" size="sm" disabled>
                 <Square className="h-3 w-3 fill-current" />
                 Прервать
               </Button>

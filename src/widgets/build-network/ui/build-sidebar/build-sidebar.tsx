@@ -35,12 +35,12 @@ export const BuildSidebar = ({}: BuildSidebarProps) => {
   const moduleData = useBuildNetworkStore((s) => s.module);
   const addLayer = useBuildNetworkStore((s) => s.addLayer);
 
-  const { id, title, description, practice } = moduleData;
+  const { id, title, practice } = moduleData;
   const { constraints } = practice;
   const { maxNodes, allowedLayers } = constraints;
 
-  const currentNodesCount = nodesCount - 2;
-  const isMaxNodesReached = currentNodesCount >= maxNodes;
+  const currentNodesCount = nodesCount;
+  const isMaxNodesReached = currentNodesCount >= maxNodes + 2;
 
   return (
     <>
@@ -56,9 +56,9 @@ export const BuildSidebar = ({}: BuildSidebarProps) => {
         <h2 className="mt-2 text-base leading-snug font-semibold tracking-tight">
           {title}
         </h2>
-        {description && (
+        {practice.task && (
           <p className="text-muted-foreground text-xs leading-relaxed">
-            {description}
+            {practice.task}
           </p>
         )}
         <Separator className="mt-3" />

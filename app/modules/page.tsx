@@ -4,8 +4,9 @@ import { MODULES, ModuleCard } from '@/entities/module';
 import { constructMetadata } from '@/shared/lib/seo';
 
 export const metadata = constructMetadata({
-  title: 'Упражнения',
-  description: 'Упражнения для улучшения навыков говорения',
+  title: 'Программа обучения: курсы по нейросетям',
+  description:
+    'Программа обучения от простых нейронов до сверточных сетей. Проходи теорию, решай практические задачи и стань настоящим ML-инженером вместе с ФабрИИк.',
 });
 
 export default async function ModulesPage() {
@@ -13,10 +14,13 @@ export default async function ModulesPage() {
     <GeneralLayout>
       <main className="container py-10">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight">Упражнения</h1>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Программа обучения
+          </h1>
           <p className="text-muted-foreground mt-2 max-w-xl">
-            Практикуйтесь с подобранными упражнениями, чтобы улучшить навыки
-            публичного выступления, дикцию и структуру речи.
+            Добро пожаловать в ФабрИИк! Выбирай модуль, изучай работу алгоритмов
+            под капотом и строй свои собственные ML-архитектуры
+            без&nbsp;сложного кода.
           </p>
         </div>
         {MODULES.length > 0 ? (

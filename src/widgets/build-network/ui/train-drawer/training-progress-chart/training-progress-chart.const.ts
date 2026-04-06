@@ -6,11 +6,11 @@ export const EXPECTED_COLOR = '#10b981';
 
 export const CHART_CONFIG: ChartConfig = {
   accuracy: {
-    label: 'Точность',
+    label: 'Точность на обучении',
     color: ACCURACY_COLOR,
   },
   validationAccuracy: {
-    label: 'Валидационная точность',
+    label: 'Точность на валидации',
     color: VAL_ACCURACY_COLOR,
   },
 } satisfies ChartConfig;

@@ -131,7 +131,7 @@ export function MagneticDrawer({
       {open && (
         <>
           <motion.div
-            className={cn(portal ? 'fixed' : 'absolute', 'inset-0 z-[99]')}
+            className={cn(portal ? 'fixed' : 'absolute', 'inset-0 z-99')}
             style={{
               backgroundColor: 'black',
               opacity: backdropOpacity,
@@ -147,7 +147,7 @@ export function MagneticDrawer({
             ref={containerRef}
             className={cn(
               portal ? 'fixed' : 'absolute',
-              'right-0 bottom-0 left-0 z-[100] flex flex-col rounded-t-[20px] bg-white shadow-xl outline-none dark:bg-neutral-900',
+              'right-0 bottom-0 left-0 z-100 flex flex-col rounded-t-[20px] bg-white shadow-xl outline-none dark:bg-neutral-900',
               className
             )}
             style={{ y, height: drawerHeight, touchAction: 'none' }}

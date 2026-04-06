@@ -1,6 +1,6 @@
 'use client';
 
-import { UserCard } from './ui/user-card/user-card';
+import { UserCard, UserModules } from './ui';
 
 export const UserStats = () => {
   return (
@@ -11,7 +11,9 @@ export const UserStats = () => {
           <div className="md:w-1/3">
             <UserCard />
           </div>
-          {/* <UserKpi /> */}
+          <div className="flex-1">
+            <UserModules />
+          </div>
         </div>
       </div>
     </div>

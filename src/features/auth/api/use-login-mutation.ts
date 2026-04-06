@@ -21,7 +21,7 @@ export const useLoginMutation = () => {
       return user;
     },
     onSuccess: (user) => {
-      push(ROUTER_PATHS.HOME + ROUTER_PATHS.PRACTICE);
+      push(ROUTER_PATHS.HOME);
       setUser(user);
     },
   });

@@ -28,7 +28,7 @@ model Token {
 
 model ModuleProgress {
   id            String   @id @default(cuid())
-  moduleId      String
+  moduleId      Int
   testPassed    Boolean  @default(false)
   practiceScore Float?
   userId        String

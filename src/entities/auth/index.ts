@@ -1,18 +1,19 @@
+export {} from './lib/jwt';
 export {
-  getTokenFromRequest,
+  setAuthCookies,
+  setAccessTokenCookie,
   clearAuthCookies,
   generateRefreshToken,
-  refreshAuthSession,
-  revokeRefreshToken,
-  setAccessTokenCookie,
-  setAuthCookies,
-  signToken,
   verifyRefreshToken,
-  verifyToken,
-  getAuthSessionFromRequest,
-  getAuthSession,
+  revokeRefreshToken,
   hashPassword,
   verifyPassword,
+  signToken,
+  verifyToken,
+  getTokenFromRequest,
+  getAuthSessionFromRequest,
+  getAuthSession,
+  refreshAuthSession,
 } from './lib';
 
 export {

@@ -4,14 +4,15 @@ export const MODULES: Module[] = [
   {
     id: 1,
     slug: 'intro-to-neural-networks',
-    title: 'Основы: Первая нейросеть',
+    title: 'Первая нейросеть',
     description: 'Узнаем, как работает полносвязный слой и обучим ИИ логике.',
     theory: {
       tags: ['Основы', 'Dense'],
       durationMin: 10,
-      mdSrc: '/content/theory/module-1.md',
+      mdSrc: '/content/modules/intro-to-neural-networks.md',
     },
     practice: {
+      task: 'Собери нейросеть из слоев Dense, чтобы разделить точки на плоскости на два класса (задача XOR). Одной линии тут не хватит — используй скрытый слой!',
       inputLabel: '2 числа (Координаты)',
       outputLabel: '1 число (Класс: 0 или 1)',
       constraints: {
@@ -45,9 +46,10 @@ export const MODULES: Module[] = [
     theory: {
       tags: ['Глубокое обучение', 'Регрессия'],
       durationMin: 15,
-      mdSrc: '/content/theory/module-2.md',
+      mdSrc: '/content/modules/deep-learning-regression.md',
     },
     practice: {
+      task: 'Построй "глубокую" нейросеть из нескольких слоев Dense, чтобы предсказывать точную стоимость недвижимости (задача регрессии). Используй минимум два скрытых слоя для поиска сложных закономерностей!',
       inputLabel: '2 признака (Площадь, Комнаты)',
       outputLabel: 'Цена квартиры',
       constraints: {
@@ -81,9 +83,10 @@ export const MODULES: Module[] = [
     theory: {
       tags: ['Зрение', 'CNN', 'Images'],
       durationMin: 15,
-      mdSrc: '/content/theory/module-3.md',
+      mdSrc: '/content/modules/computer-vision-basics.md',
     },
     practice: {
+      task: 'Научи нейросеть "видеть" рукописные цифры! Собери пайплайн из Сверточного слоя (Conv2D) для поиска контуров, Выпрямителя (Flatten) для превращения картинки в линию и Плотного слоя (Dense) для принятия решения.',
       inputLabel: 'Картинка 28x28 (MNIST)',
       outputLabel: '10 вероятностей (Цифры)',
       constraints: {
@@ -118,15 +121,16 @@ export const MODULES: Module[] = [
   {
     id: 4,
     slug: 'ai-engineer-tuning',
-    title: 'Инженер ИИ: Тюнинг сети',
+    title: 'Тюнинг сети',
     description:
       'Исправляем плохую архитектуру: повышаем точность и боремся с переобучением.',
     theory: {
       tags: ['Тюнинг', 'Overfitting', 'Dropout'],
       durationMin: 20,
-      mdSrc: '/content/theory/module-4.md',
+      mdSrc: '/content/modules/ai-engineer-tuning.md',
     },
     practice: {
+      task: 'Создай сверточную сеть для распознавания 10 видов одежды. Твоя главная проблема — переобучение. Сеть начнет зубрить пиксели! Обязательно используй слой Dropout, чтобы заставить ее выучить реальные формы вещей.',
       inputLabel: 'Картинка 32x32 (Одежда)',
       outputLabel: '5 вероятностей (Типы одежды)',
       constraints: {

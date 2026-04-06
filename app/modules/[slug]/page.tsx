@@ -63,20 +63,15 @@ export default async function TheoryPage({ params }: TheoryPageProps) {
           </Link>
         </Button>
 
-        <h1 className="mb-6 text-3xl font-bold">{moduleData.title}</h1>
-
         <article className="prose prose-slate dark:prose-invert prose-headings:font-bold prose-a:text-blue-600 max-w-none">
           <MDXRemote source={moduleContent} components={mdxComponents} />
         </article>
 
         <div className="mt-6 flex items-center justify-between gap-4">
           <div className="flex gap-4">
-            <Button asChild size="lg">
-              <Link
-                href={ROUTER_PATHS.HOME + ROUTER_PATHS.MODULE_PRACTICE(slug)}>
-                <BookCheck />
-                Пройти тест
-              </Link>
+            <Button size="lg" variant="outline" disabled>
+              <BookCheck />
+              Пройти тест
             </Button>
             <Button asChild size="lg">
               <Link
