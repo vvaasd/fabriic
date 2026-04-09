@@ -10,7 +10,7 @@ export const AuthView = ({
 }: AuthViewProps) => {
   const { isAuth, isLoading } = useAuthState();
 
-  if (isLoading) {
+  if (isLoading && isAuth === false) {
     return skeleton;
   }
 

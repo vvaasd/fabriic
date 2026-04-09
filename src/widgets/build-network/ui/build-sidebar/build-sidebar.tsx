@@ -70,7 +70,7 @@ export const BuildSidebar = ({}: BuildSidebarProps) => {
                 'text-destructive': isMaxNodesReached,
                 'text-emerald-600': !isMaxNodesReached,
               })}>
-              {currentNodesCount} / {maxNodes}
+              {currentNodesCount} / {maxNodes + 2}
             </span>
           </div>
         </div>

@@ -29,18 +29,13 @@ export const ProblemSection = () => {
   const scalePython = useTransform(
     scrollYProgress,
     [0, 0.1, 0.4, 1],
-    [1, 1, 0.7, 0.7]
+    [1, 1, 0.7, 0]
   );
 
-  const opacityDense = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.9, 1],
-    [0, 0, 1, 1]
-  );
   const scaleDense = useTransform(
     scrollYProgress,
     [0, 0.3, 0.9, 1],
-    [0.7, 0.7, 1, 1]
+    [0, 0, 1, 1]
   );
 
   const pointerEventsPython = useTransform(opacityPython, (v) =>
@@ -82,7 +77,6 @@ export const ProblemSection = () => {
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
             style={{
               scale: scaleDense,
-              opacity: opacityDense,
             }}>
             <Card className="w-[320px] px-2 py-6 shadow-sm">
               <CardHeader>

@@ -9,7 +9,7 @@ import type { RegisterSchema } from '../model';
 
 export const useRegisterMutation = () => {
   const { setUser } = useUserStore('setUser');
-  const { push } = useRouter();
+  const { push, refresh } = useRouter();
 
   return useMutation({
     mutationFn: async (data: RegisterSchema) => {
@@ -22,6 +22,7 @@ export const useRegisterMutation = () => {
     },
     onSuccess: (user) => {
       setUser(user);
+      refresh();
       push(ROUTER_PATHS.HOME);
     },
   });

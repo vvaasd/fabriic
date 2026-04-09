@@ -34,7 +34,7 @@ export type Conv3DLayer = Layered<
     kernelSize: number;
   }
 >;
-export type PoolLayer = Layered<'pool', Record<string, never>>;
+export type PoolLayer = Layered<'pool', { label: string }>;
 export type FlattenLayer = Layered<'flatten', Record<string, never>>;
 export type BatchNormLayer = Layered<'batch-norm', Record<string, never>>;
 

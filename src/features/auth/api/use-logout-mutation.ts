@@ -8,7 +8,7 @@ import { ROUTER_PATHS } from '@/shared/const';
 
 export const useLogoutMutation = () => {
   const { setUser } = useUserStore('setUser');
-  const { push } = useRouter();
+  const { push, refresh } = useRouter();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -18,6 +18,7 @@ export const useLogoutMutation = () => {
       });
     },
     onSuccess: () => {
+      refresh();
       push(ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN);
       setUser(null);
       queryClient.resetQueries({ queryKey: USER_QUERY_KEYS.all });
