@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { ROUTER_PATHS } from '@/shared/const';
 import { Button } from '@/shared/ui/kit';
+import { UnivertechpredLogo } from '@/shared/assets/svg';
 
 export const CtaSection = () => {
   return (
     <section className="w-full py-16">
       <div className="container">
-        <div className="bg-primary relative mx-auto max-w-3xl overflow-hidden rounded-2xl px-8 py-16 text-center">
+        <div className="bg-primary relative mx-auto max-w-3xl overflow-hidden rounded-2xl px-8 pt-16 pb-8 text-center">
           {/* Decorative radial glow */}
           <div
             aria-hidden
@@ -33,10 +34,11 @@ export const CtaSection = () => {
           <Button
             size="lg"
             variant="secondary"
-            className="relative font-semibold"
+            className="relative h-12 px-8 text-base font-semibold"
             asChild>
             <Link href={ROUTER_PATHS.HOME + ROUTER_PATHS.MODULES}>Начать</Link>
           </Button>
+          <UnivertechpredLogo className="text-background mx-auto mt-4 h-32 w-auto shrink-0" />
         </div>
       </div>
     </section>
