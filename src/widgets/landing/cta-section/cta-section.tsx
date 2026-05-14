@@ -38,7 +38,6 @@ export const CtaSection = () => {
             asChild>
             <Link href={ROUTER_PATHS.HOME + ROUTER_PATHS.MODULES}>Начать</Link>
           </Button>
-          <UnivertechpredLogo className="text-background mx-auto mt-4 h-32 w-auto shrink-0" />
         </div>
       </div>
     </section>
