@@ -6,7 +6,6 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 import checkFile from 'eslint-plugin-check-file';
-import sonarjs from 'eslint-plugin-sonarjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,16 +18,12 @@ const eslintConfig = defineConfig([
   ...nextTs,
   prettier,
   ...compat.extends('plugin:@conarti/feature-sliced/recommended'),
-  sonarjs.configs.recommended,
 
   {
     plugins: {
       'check-file': checkFile,
     },
     rules: {
-      'sonarjs/cognitive-complexity': ['warn', 20],
-      'sonarjs/no-duplicate-string': 'warn',
-
       // kebab-case files rule
       'check-file/filename-naming-convention': [
         'error',

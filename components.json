@@ -26,6 +26,8 @@
     "@waves-cn": "https://waves-cn.vercel.app/r/{name}.json",
     "@diceui": "https://www.diceui.com/r/{name}.json",
     "@animate-ui": "https://animate-ui.com/r/{name}.json",
-    "@aceternity": "https://ui.aceternity.com/registry/{name}.json"
+    "@aceternity": "https://ui.aceternity.com/registry/{name}.json",
+    "@animbits": "https://animbits.dev/r/{name}.json",
+    "@tool-ui": "https://www.tool-ui.com/r/{name}.json"
   }
 }

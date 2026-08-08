@@ -3,12 +3,13 @@ import { constructMetadata } from '@/shared/lib/seo';
 
 export const metadata = constructMetadata({
   title: 'Профиль',
-  description: 'Личный кабинет и статистика анализа речи',
+  description:
+    'Отслеживай свой прогресс в изучении искусственного интеллекта. История пройденных модулей, баллы за практику и управление аккаунтом на ФабрИИк.',
 });
 
 export default function ProfilePage() {
   return (
-    <main className="container py-10">
+    <main className="container flex-1 py-10">
       <h1 className="mb-8 text-3xl font-bold tracking-tight">Мой профиль</h1>
       <UserStats />
     </main>

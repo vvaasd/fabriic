@@ -1,2 +1,2 @@
 export { GlobalProvider } from './global-provider';
-export { ProtectedProvider } from './protected-provider';
+export { LenisProvider } from './lenis-provider';

@@ -1,6 +1,6 @@
-import { ProtectedProvider } from '@/app/providers';
+import { GeneralLayout } from '@/app/layouts';
 import type { DefaultProps } from '@/shared/types';
 
 export default function ProfileLayout({ children }: DefaultProps) {
-  return <ProtectedProvider>{children}</ProtectedProvider>;
+  return <GeneralLayout>{children}</GeneralLayout>;
 }

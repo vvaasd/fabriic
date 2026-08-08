@@ -1,10 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import {
-  calculateChartsData,
-  PROFILE_STATS_CONFIG,
-  type GetUserStatsResponse,
-} from '@/features/profile';
-import { getRecentAnalysisList, getUserKpi } from '@/features/profile/server';
+import { type GetUserStatsResponse } from '@/features/profile';
 import { getAuthSessionFromRequest } from '@/entities/auth';
 import { prisma } from '@/shared/lib/db';
 import type { ApiResponse } from '@/shared/types';
@@ -32,29 +27,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const [kpi, history] = await Promise.all([
-      getUserKpi(user.id),
-      getRecentAnalysisList(user.id),
-    ]);
-
-    const recentHistory = history.slice(
-      0,
-      PROFILE_STATS_CONFIG.RECENT_HISTORY_ANALYSES
-    );
-
-    const charts = calculateChartsData(recentHistory);
-
-    const recentAvgOverallScore = Math.round(
-      recentHistory.reduce((acc, item) => acc + item.overallScore, 0) /
-        (recentHistory.length || 1)
-    );
-
     return NextResponse.json<ApiResponse<GetUserStatsResponse>>({
-      data: {
-        kpi: { ...kpi, averageScore: recentAvgOverallScore },
-        charts,
-        history,
-      },
+      data: {},
     });
   } catch (error) {
     console.error('Profile error:', error);

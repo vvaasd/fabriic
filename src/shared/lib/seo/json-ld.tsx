@@ -37,7 +37,8 @@ export const globalJsonLd: JsonLdObject[] = [
     name: SITE_NAME,
     alternateName: ALTERNATE_NAME,
     url: SITE_URL,
-    description: '...',
+    description:
+      'Визуальный конструктор машинного обучения с интерактивными модулями и практикой',
   },
   {
     '@context': 'https://schema.org',
@@ -46,6 +47,7 @@ export const globalJsonLd: JsonLdObject[] = [
     name: SITE_NAME,
     alternateName: ALTERNATE_NAME,
     inLanguage: 'ru-RU',
-    description: '...',
+    description:
+      'Визуальный конструктор машинного обучения с интерактивными модулями и практикой',
   },
 ];
