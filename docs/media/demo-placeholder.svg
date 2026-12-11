@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title description">
+  <title id="title">Демо редактора ФабрИИк</title>
+  <desc id="description">Заглушка для записи сборки и обучения модели</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#33465d"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="26" fill="#111c2c" stroke="#33465d" stroke-width="2"/>
+  <rect x="24" y="24" width="752" height="268" rx="16" fill="url(#grid)"/>
+  <path d="M253 151 C307 151 298 110 352 110 M253 151 C307 151 298 192 352 192 M448 110 C502 110 493 151 547 151 M448 192 C502 192 493 151 547 151" fill="none" stroke="#799bca" stroke-width="3"/>
+  <g fill="#20354e" stroke="#8cb4ef" stroke-width="2">
+    <rect x="157" y="125" width="96" height="52" rx="11"/>
+    <rect x="352" y="84" width="96" height="52" rx="11"/>
+    <rect x="352" y="166" width="96" height="52" rx="11"/>
+    <rect x="547" y="125" width="96" height="52" rx="11"/>
+  </g>
+  <text x="400" y="332" text-anchor="middle" fill="#f3f6fc" font-family="system-ui, sans-serif" font-size="31" font-weight="650">Демо редактора</text>
+  <text x="400" y="369" text-anchor="middle" fill="#b9c9e2" font-family="system-ui, sans-serif" font-size="19">Место для записи запуска обучения</text>
+</svg>
